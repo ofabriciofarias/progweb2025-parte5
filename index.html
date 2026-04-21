@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <!-- Cliente -->
+<head>
+    <meta charset="UTF-8">
+    <title>Cliente - Monitoramento</title>
+</head>
+<body>
+    <h2>Painel do Cliente</h2>
+    <button onclick="verificarServidor()">Verificar Status do Servidor</button>
+    <p id="resultado">Aguardando ação...</p>
+
+    <script>
+        // O Cliente (Navegador) atua de forma ativa, iniciando a comunicação
+        async function verificarServidor() {
+            document.getElementById('resultado').innerText = "Conectando...";
+            
+            try {
+                // Faz a requisição HTTP GET para o Servidor
+                const resposta = await fetch('servidor.php');
+                const dados = await resposta.json(); // Aguarda o JSON
+                
+                // Atualiza a View com a resposta do Servidor
+                document.getElementById('resultado').innerText = 
+                    `Status: ${dados.status} | Hora: ${dados.hora}`;
+            } catch (erro) {
+                document.getElementById('resultado').innerText = "Erro ao conectar com o servidor.";
+            }
+        }
+    </script>
+</body>
+</html>
+
